@@ -6,6 +6,7 @@ import {
     IEverMarketplaceItemDependency,
     IEverMarketplaceItemDependencyGroup,
     IEverMarketplaceItemType,
+    IEverMarketplaceFavoriteLevel,
     IEverMarketplaceMarkdown,
     IEverMarketplaceMedia,
     IEverMarketplaceRef,
@@ -274,6 +275,14 @@ export async function buildCatalogItem(
     const visibilityField = clickup.getField(summary, "ITEM_PUBLISHING_VISIBILITY");
     const visibility = visibilityField ? clickup.getDropDownValue(visibilityField) : undefined;
 
+    // ── Favorite Level ───────────────────────────────────────────────────────
+    const favoriteLevelField = clickup.getField(summary, "ITEM_FAVORITE_LEVEL");
+    const rawFavoriteLevel = favoriteLevelField ? clickup.getDropDownValue(favoriteLevelField) : undefined;
+    const favoriteLevel: IEverMarketplaceFavoriteLevel =
+        rawFavoriteLevel === "favorite" || rawFavoriteLevel === "experimental"
+            ? rawFavoriteLevel
+            : "normal";
+
     // ── Tags ─────────────────────────────────────────────────────────────────
     const tags = summary.tags.map(t => t.name);
 
@@ -300,6 +309,7 @@ export async function buildCatalogItem(
         installEfforts,
         categoryName,
         subCategoryName,
+        favoriteLevel,
         ...apps.map(a => a.name),
         ...dependencies.flatMap(g => g.items.map(d => `${d.name} ${d.description}`)),
     ].filter(Boolean).join(" ").toLowerCase();
@@ -323,6 +333,7 @@ export async function buildCatalogItem(
         techSpecsUrl,
         dependencies,
         visibility,
+        favoriteLevel,
         textIndex,
         setupStartHowDescription
     };
