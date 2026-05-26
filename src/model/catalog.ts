@@ -28,6 +28,11 @@ export type IEverMarketplaceItemType =
     | 'Workflow'
     | 'Worker';
 
+export type IEverMarketplaceFavoriteLevel =
+    | 'normal'
+    | 'favorite'
+    | 'experimental';
+
 export const EVER_MARKETPLACE_CATEGORY_NAMES = [
     'Marketing',
     'Finance',
@@ -232,6 +237,11 @@ export interface IEverMarketplaceCatalogItem {
      * - ClickUp Path: MW-{XXXX}-summary.json/custom_fields[name="ITEM_PUBLISHING_VISIBILITY"]
      */
     readonly visibility?: string;
+
+    /**
+     * - ClickUp Path: MW-{XXXX}-summary.json/custom_fields[name="ITEM_FAVORITE_LEVEL"]
+     */
+    readonly favoriteLevel?: IEverMarketplaceFavoriteLevel;
 
     /**
      * Combined text of all text fields to make search simple in mongo
